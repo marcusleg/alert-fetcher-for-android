@@ -35,7 +35,12 @@ val appVersionCode = run {
 
 android {
     namespace = "de.marcusleg.alertfetcher"
-    compileSdk = 37
+    // Compose 1.13 (BOM 2026.11.x) requires the Android 37.1 minor SDK.
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "de.marcusleg.alertfetcher"
